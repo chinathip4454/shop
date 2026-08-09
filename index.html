@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ร้านเสื้อผ้าสวยสไตล์</title>
+    <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Sarabun', sans-serif; }
+        body { background: #f8f9fa; color: #333; line-height: 1.6; }
+        a { text-decoration: none; color: inherit; }
+        ul { list-style: none; }
+
+        /* ส่วนหัว & เมนู */
+        header { background: #2c3e50; color: white; padding: 1rem 5%; }
+        .nav-bar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; }
+        .logo { font-size: 1.5rem; font-weight: bold; }
+        nav .menu { display: flex; gap: 1.5rem; flex-wrap: wrap; margin-top: 0.25rem; }
+        .menu a:hover { color: #f39c12; }
+
+        /* หน้าหลัก */
+        .banner { background: linear-gradient(rgba(0,0,0,0.45), rgba(0,0,0,0.45)), url('https://via.placeholder.com/1200x400') center/cover; color: white; text-align: center; padding: 5rem 5%; }
+        .banner h1 { font-size: 2.5rem; margin-bottom: 1rem; }
+        .btn { display: inline-block; background: #f39c12; color: white; padding: 0.8rem 2rem; border-radius: 5px; margin-top: 1rem; }
+        .btn:hover { background: #e67e22; }
+
+        /* หมวดหมู่สินค้า */
+        main { padding-bottom: 3rem; }
+        section { padding: 3rem 5%; max-width: 1200px; margin: 0 auto; }
+        h2 { text-align: center; margin-bottom: 2rem; color: #2c3e50; }
+        .category-tabs { display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap; margin-bottom: 2rem; }
+        .tab-btn { padding: 0.6rem 1.2rem; border: none; border-radius: 20px; background: #ddd; cursor: pointer; }
+        .tab-btn.active { background: #2c3e50; color: white; }
+        .product-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem; }
+        .product-card { background: white; border-radius: 8px; padding: 1rem; box-shadow: 0 2px 8px rgba(0,0,0,0.1); text-align: center; }
+        .product-card img { width: 100%; height: 250px; object-fit: cover; border-radius: 5px; margin-bottom: 1rem; }
+        .price { color: #e74c3c; font-weight: bold; font-size: 1.2rem; margin: 0.5rem 0; }
+        .add-cart { background: #27ae60; color: white; border: none; padding: 0.6rem 1.5rem; border-radius: 5px; cursor: pointer; width: 100%; margin-top: 0.5rem; }
+        .add-cart:hover { background: #219653; }
+
+        /* ฟอร์ม */
+        .form-box { max-width: 500px; margin: 2rem auto; background: white; padding: 2rem; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
+        label { display:block; margin-bottom:0.25rem; font-weight:600; }
+        input, select { width: 100%; padding: 0.8rem; margin: 0.5rem 0 1rem; border: 1px solid #ddd; border-radius: 5px; }
+        button[type="submit"] { width: 100%; padding: 0.8rem; background: #2c3e50; color: white; border: none; border-radius: 5px; cursor: pointer; font-size: 1rem; }
+        button[type="submit"]:hover { background: #1a252f; }
+
+        /* ตะกร้า & สรุปออเดอร์ */
+        .cart-item { display: flex; justify-content: space-between; align-items: center; background: white; padding: 1rem; margin: 0.5rem 0; border-radius: 5px; gap:0.5rem; }
+        .total-box { background: #ecf0f1; padding: 1.5rem; border-radius: 8px; margin-top: 1rem; }
+        .delivery-info { background: #eaf2f8; padding: 1.5rem; border-radius: 8px; margin-top: 1rem; }
+
+        /* ส่วนท้าย */
+        footer { background: #2c3e50; color: white; text-align: center; padding: 2rem 5%; margin-top: 3rem; }
+
+        /* small screens */
+        @media (max-width:600px) {
+            .banner { padding: 3rem 5%; }
+            .nav-bar { gap: 0.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="nav-bar">
+        <div class="logo" aria-label="ร้านเสื้อผ้าสวยสไตล์">👗 ร้านเสื้อผ้าสวยสไตล์</div>
+        <nav aria-label="เมนูหลัก">
+            <ul class="menu">
+                <li><a href="#home">หน้าหลัก</a></li>
+                <li><a href="#products">สินค้า</a></li>
+                <li><a href="#register">สมัครสมาชิก</a></li>
+                <li><a href="#cart">ตะกร้าสินค้า</a></li>
+                <li><a href="#delivery">การจัดส่ง</a></li>
+            </ul>
+        </nav>
+    </div>
+</header>
+
+<section id="home" class="banner" role="banner">
+    <h1>เสื้อผ้าคุณภาพดี ราคาประหยัด</h1>
+    <p>เลือกช้อปได้ครบทุกสไตล์ จัดส่งรวดเร็วทั่วไทย</p>
+    <a href="#products" class="btn" role="button">ช้อปเลย</a>
+</section>
+
+<main>
+<section id="products" aria-labelledby="products-heading">
+    <h2 id="products-heading">สินค้าของเรา</h2>
+    <div class="category-tabs" role="tablist" aria-label="หมวดหมู่สินค้า">
+        <button class="tab-btn active" data-cat="all" type="button">ทั้งหมด</button>
+        <button class="tab-btn" data-cat="women" type="button">เสื้อผ้าผู้หญิง</button>
+        <button class="tab-btn" data-cat="men" type="button">เสื้อผ้าผู้ชาย</button>
+        <button class="tab-btn" data-cat="kids" type="button">เสื้อผ้าเด็ก</button>
+    </div>
+
+    <div class="product-grid" id="product-grid">
+        <div class="product-card" data-cat="women" data-name="ชุดเดรสสวยหรู" data-price="590">
+            <img src="https://via.placeholder.com/300x250?text=ชุดเดรสสวย" alt="ชุดเดรส">
+            <h3>ชุดเดรสสวยหรู</h3>
+            <p class="price">590 บาท</p>
+            <button class="add-cart" type="button">เพิ่มลงตะกร้า</button>
+        </div>
+        <div class="product-card" data-cat="men" data-name="เสื้อเชิ้ตผู้ชาย" data-price="390">
+            <img src="https://via.placeholder.com/300x250?text=เสื้อเชิ้ตผู้ชาย" alt="เสื้อเชิ้ต">
+            <h3>เสื้อเชิ้ตผู้ชาย</h3>
+            <p class="price">390 บาท</p>
+            <button class="add-cart" type="button">เพิ่มลงตะกร้า</button>
+        </div>
+        <div class="product-card" data-cat="kids" data-name="ชุดเด็กน่ารัก" data-price="290">
+            <img src="https://via.placeholder.com/300x250?text=ชุดเด็กน่ารัก" alt="ชุดเด็ก">
+            <h3>ชุดเด็กน่ารัก</h3>
+            <p class="price">290 บาท</p>
+            <button class="add-cart" type="button">เพิ่มลงตะกร้า</button>
+        </div>
+    </div>
+</section>
+
+<section id="register" aria-labelledby="register-heading">
+    <h2 id="register-heading">สมัครสมาชิก</h2>
+    <div class="form-box">
+        <form id="register-form" onsubmit="return false;">
+            <label for="fullname">ชื่อ-นามสกุล</label>
+            <input id="fullname" name="fullname" type="text" required placeholder="กรุณากรอกชื่อ-นามสกุล">
+            <label for="email">อีเมล</label>
+            <input id="email" name="email" type="email" required placeholder="example@email.com">
+            <label for="phone">เบอร์โทรศัพท์</label>
+            <input id="phone" name="phone" type="tel" required placeholder="081-234-5678">
+            <label for="password">รหัสผ่าน</label>
+            <input id="password" name="password" type="password" required placeholder="กรุณาตั้งรหัสผ่าน">
+            <button id="register-btn" type="submit">สมัครสมาชิก</button>
+        </form>
+    </div>
+</section>
+
+<section id="cart" aria-labelledby="cart-heading">
+    <h2 id="cart-heading">สรุปรายการสั่งซื้อ</h2>
+    <div id="cart-list" aria-live="polite"></div>
+    <div class="total-box" aria-live="polite">
+        <p>ราคาสินค้า: <span id="total-price">0</span> บาท</p>
+        <p>ค่าจัดส่ง: <span id="delivery-fee">30</span> บาท</p>
+        <h3>ยอดรวมทั้งหมด: <span id="net-price">30</span> บาท</h3>
+        <button id="confirm-order" class="btn" style="width:100%; border:none; font-size:1rem;">ยืนยันการสั่งซื้อ</button>
+    </div>
+</section>
+
+<section id="delivery" aria-labelledby="delivery-heading">
+    <h2 id="delivery-heading">ข้อมูลการจัดส่ง</h2>
+    <div class="delivery-info">
+        <h3>🚚 ตัวเลือกการจัดส่ง</h3>
+        <ul style="margin:1rem 0; padding-left:1.5rem;">
+            <li>ไปรษณีย์ไทย: ค่าจัดส่ง 30 บาท (ถึงภายใน 2-4 วัน)</li>
+            <li>ขนส่งเอกชน: ค่าจัดส่ง 50 บาท (ถึงภายใน 1-2 วัน)</li>
+            <li>สั่งครบ 500 บาท จัดส่งฟรี!</li>
+        </ul>
+        <h3>📍 ที่อยู่จัดส่ง</h3>
+        <form id="delivery-form">
+            <label for="recip">ชื่อผู้รับ</label>
+            <input id="recip" name="recipient" type="text" placeholder="ชื่อผู้รับ" required>
+            <label for="address">ที่อยู่</label>
+            <input id="address" name="address" type="text" placeholder="ที่อยู่ เบอร์ถนน ตำบล อำเภอ จังหวัด รหัสไปรษณีย์" required>
+            <label for="contact">เบอร์โทรศัพท์ติดต่อ</label>
+            <input id="contact" name="contact" type="tel" placeholder="เบอร์โทรศัพท์ติดต่อ" required>
+        </form>
+    </div>
+</section>
+</main>
+
+<footer>
+    <p>© 2026 ร้านเสื้อผ้าสวยสไตล์ | ติดต่อ: 081-234-5678</p>
+</footer>
+
+<script>
+(function () {
+    // State
+    const STORAGE_KEY = 'shop_cart_v1';
+    let cart = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+
+    // Helpers
+    const formatPrice = n => Number(n).toLocaleString('th-TH');
+
+    // Elements
+    const tabButtons = Array.from(document.querySelectorAll('.tab-btn'));
+    const productCards = Array.from(document.querySelectorAll('.product-card'));
+    const cartList = document.getElementById('cart-list');
+    const totalPriceEl = document.getElementById('total-price');
+    const deliveryFeeEl = document.getElementById('delivery-fee');
+    const netPriceEl = document.getElementById('net-price');
+    const confirmBtn = document.getElementById('confirm-order');
+    const registerForm = document.getElementById('register-form');
+    const registerBtn = document.getElementById('register-btn');
+
+    // Category filtering
+    function showCat(cat, btn) {
+        tabButtons.forEach(b => b.classList.toggle('active', b === btn));
+        productCards.forEach(item => {
+            item.style.display = (cat === 'all' || item.dataset.cat === cat) ? '' : 'none';
+        });
+    }
+    tabButtons.forEach(btn => {
+        btn.addEventListener('click', () => showCat(btn.dataset.cat, btn));
+    });
+
+    // Add to cart
+    function addToCart(name, price) {
+        cart.push({ name: String(name), price: Number(price) });
+        saveAndUpdate();
+        alert(`เพิ่ม ${name} ลงตะกร้าเรียบร้อยแล้ว!`);
+    }
+    // Attach add-cart handlers
+    document.querySelectorAll('.add-cart').forEach((btn, idx) => {
+        btn.addEventListener('click', () => {
+            const card = btn.closest('.product-card');
+            addToCart(card.dataset.name, card.dataset.price);
+        });
+    });
+
+    // Render cart
+    function updateCartDisplay() {
+        cartList.innerHTML = '';
+        if (cart.length === 0) {
+            const p = document.createElement('p');
+            p.textContent = 'ตะกร้าว่าง';
+            cartList.appendChild(p);
+        } else {
+            cart.forEach((item, idx) => {
+                const wrap = document.createElement('div');
+                wrap.className = 'cart-item';
+
+                const nameSpan = document.createElement('span');
+                nameSpan.textContent = item.name;
+
+                const priceSpan = document.createElement('span');
+                priceSpan.textContent = `${formatPrice(item.price)} บาท`;
+
+                const delBtn = document.createElement('button');
+                delBtn.style.cssText = 'background:#e74c3c; color:white; border:none; padding:0.3rem 0.8rem; border-radius:3px;';
+                delBtn.type = 'button';
+                delBtn.textContent = 'ลบ';
+                delBtn.addEventListener('click', () => {
+                    removeItem(idx);
+                });
+
+                wrap.appendChild(nameSpan);
+                wrap.appendChild(priceSpan);
+                wrap.appendChild(delBtn);
+                cartList.appendChild(wrap);
+            });
+        }
+
+        const total = cart.reduce((s, i) => s + i.price, 0);
+        const deliFee = total >= 500 || total === 0 ? 0 : 30;
+        totalPriceEl.textContent = formatPrice(total);
+        deliveryFeeEl.textContent = formatPrice(deliFee);
+        netPriceEl.textContent = formatPrice(total + deliFee);
+    }
+
+    function removeItem(idx) {
+        if (idx >= 0 && idx < cart.length) {
+            cart.splice(idx, 1);
+            saveAndUpdate();
+        }
+    }
+
+    function saveAndUpdate() {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(cart));
+        updateCartDisplay();
+    }
+
+    // Register
+    registerForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        // simple client-side action: show welcome
+        const name = registerForm.fullname.value || '';
+        alert(`สมัครสมาชิกเรียบร้อยแล้ว! ยินดีต้อนรับ ${name}`);
+        registerForm.reset();
+    });
+
+    // Confirm order
+    confirmBtn.addEventListener('click', () => {
+        if (cart.length === 0) return alert('กรุณาเลือกสินค้าก่อนครับ');
+        const orderId = `ORD-${Date.now()}`;
+        alert(`ยืนยันการสั่งซื้อเรียบร้อย! เลขที่ออเดอร์: ${orderId}`);
+        cart = [];
+        saveAndUpdate();
+    });
+
+    // Restore and initial render
+    saveAndUpdate();
+})();
+</script>
+
+</body>
+</html>
